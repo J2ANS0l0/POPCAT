@@ -1,0 +1,45 @@
+@font-face {
+    font-family: 'Minecraft';
+    src: url('Minecraft.ttf') format('truetype');
+}
+
+body {
+    background-color: #ffd7bd;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.image-container {
+    width: 100%;
+    text-align: center;
+}
+
+img {
+    height: 66.67vh;
+    width: auto;
+    margin-bottom: calc(-66.67vh / 7);
+}
+
+.pop-text {
+    position: absolute;
+    font-family: 'Minecraft', sans-serif;
+    font-size: calc(66.67vh / 7);
+    font-weight: normal;
+    color: black;
+    pointer-events: none;
+    animation: fadeOut 1s forwards; /* Revert to 1s, as duration is set by JS */
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}

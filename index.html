@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="image-container">
+        <img id="mainImage" src="Frame1.gif" alt="Centered Image">
+    </div>
+    <audio id="popSound" src="POP.mp3" preload="auto"></audio>
+    <script>
+        const image = document.getElementById('mainImage');
+        const popSound = document.getElementById('popSound');
+        const body = document.body;
+        let audioDuration = 1000; // Default to 1 second
+
+        popSound.addEventListener('loadedmetadata', () => {
+            audioDuration = popSound.duration * 1000; // Convert to milliseconds
+        });
+
+        function changeImage() {
+            // --- Image swap logic ---
+            image.src = 'Frame2.gif';
+            popSound.currentTime = 0;
+            popSound.play();
+            setTimeout(() => {
+                image.src = 'Frame1.gif';
+            }, audioDuration);
+
+            // --- "POP!" text logic ---
+            createPopText();
+        }
+
+        function createPopText() {
+            const popText = document.createElement('div');
+            popText.classList.add('pop-text');
+            popText.innerText = 'POP!';
+
+            // Generate position with a bias towards the center
+            const x = gaussianRandom(window.innerWidth / 2, window.innerWidth / 4);
+            const y = gaussianRandom(window.innerHeight / 2, window.innerHeight / 4);
+
+            popText.style.left = `${x}px`;
+            popText.style.top = `${y}px`;
+            popText.style.animationDuration = `${audioDuration / 1000}s`;
+
+            body.appendChild(popText);
+
+            setTimeout(() => {
+                if (body.contains(popText)) {
+                    body.removeChild(popText);
+                }
+            }, audioDuration);
+        }
+
+        // Standard Normal variate using Box-Muller transform.
+        function gaussianRandom(mean = 0, stdev = 1) {
+            const u = 1 - Math.random(); // Converting [0,1) to (0,1]
+            const v = Math.random();
+            const z = Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+            // Transform to the desired mean and standard deviation:
+            return z * stdev + mean;
+        }
+
+        document.addEventListener('keydown', changeImage);
+        document.addEventListener('mousedown', changeImage);
+    </script>
+</body>
+</html>
